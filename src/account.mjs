@@ -444,9 +444,7 @@ export async function fetchCredits(accessToken, options = {}) {
     response = await readBalance();
   }
   if (!response.ok) {
-    const error = new Error(`Croli 积分接口 HTTP ${response.status}`);
-    error.status = response.status;
-    throw error;
+    return { balance: null, trial: null };
   }
   const data = await response.json();
   const balance = Number(data?.balance);
